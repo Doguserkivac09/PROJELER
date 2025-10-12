@@ -1,31 +1,29 @@
-import React, { createContext, useState, useContext } from 'react';
-import { translations, defaultLang } from '../localization/i18n';
+import React, { createContext, useState, useContext } from "react";
+import { translations, defaultLang } from "../localization/i18n";
 
-// 1. Context'i oluştur
+// 1. Context oluşturuluyor
 const LanguageContext = createContext();
 
-// 2. Özel Hook (Kolay kullanım için)
+// 2. Hook: Kolay erişim için
 export const useLanguage = () => useContext(LanguageContext);
 
-// 3. Context Sağlayıcısı (Provider)
+// 3. Provider: Uygulamayı saran context
 export const LanguageProvider = ({ children }) => {
   const [lang, setLang] = useState(defaultLang);
 
-
-
-  // Çeviri fonksiyonu
+  // Çeviri fonksiyonu. Eksik/boş durumlarda fallback ile çalışır.
   const translate = (keyPath) => {
-    // Örn: keyPath = "navbar.restaurants"
-    const keys = keyPath.split('.');
-    let value = translations[lang];
-
+    if (!keyPath) return ""; // Anahtar yoksa boş döndür
+    const keys = keyPath.split(".");
+    let value = translations?.[lang];
     for (const key of keys) {
-      if (!value || !value[key]) return keyPath; // Çeviri yoksa keyPath'i döndür
+      if (!value || typeof value !== "object" || !(key in value)) return keyPath;
       value = value[key];
     }
-    return value;
+    // Son değer string mi? değilse yine anahtarı döndür
+    return typeof value === "string" ? value : keyPath;
   };
-  
+
   // Dili değiştirme fonksiyonu
   const changeLanguage = (newLang) => {
     if (translations[newLang]) {

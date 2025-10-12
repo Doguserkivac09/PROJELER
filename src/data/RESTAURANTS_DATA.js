@@ -9,7 +9,7 @@ const RESTAURANTS_DATA = [
     // **Harita ve Konum için Hayati Bilgiler**
     latitude: 37.8548, // Enlem
     longitude: 27.2628, // Boylam
-    
+
     // **İletişim ve Gelir Modeli için Bilgiler**
     address: "Kordon Caddesi No:10, Kuşadası",
     phone: "+90 5XX XXX XX 01",
@@ -25,15 +25,15 @@ const RESTAURANTS_DATA = [
     cuisine: "Türk Mutfağı, Köfte",
     description: "Kuşadası'nın en eski ve popüler köftecisi. Hızlı ve lezzetli.",
     rating: 4.5,
-    latitude: 37.8570,
-    longitude: 27.2580,
+    latitude: 37.857,
+    longitude: 27.258,
     address: "Ana Çarşı No:5",
     phone: "+90 5XX XXX XX 02",
     reservationLink: null, // Rezervasyon sistemi yoksa null bırakılır
     premium: false,
     tags: ["Ekonomik", "Yerel Lezzet", "Aile"],
     imageUrl: "/images/kofteci.jpg",
-  }
+  },
 ];
 
 export default RESTAURANTS_DATA;

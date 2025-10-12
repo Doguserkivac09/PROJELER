@@ -4,14 +4,24 @@ import { MessageCircle, X } from "lucide-react";
 const ChatBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState([
-    { sender: "bot", text: "Merhaba! 👋 Kuşadası hakkında ne öğrenmek istersin?" },
+    {
+      sender: "bot",
+      text: "Merhaba! 👋 Kuşadası hakkında ne öğrenmek istersin?",
+    },
   ]);
   const [input, setInput] = useState("");
 
   const handleSend = () => {
     if (!input.trim()) return;
     const newMessage = { sender: "user", text: input };
-    setMessages([...messages, newMessage, { sender: "bot", text: "Güzel soru! 😊 Şu anda bilgi sistemim geliştiriliyor." }]);
+    setMessages([
+      ...messages,
+      newMessage,
+      {
+        sender: "bot",
+        text: "Güzel soru! 😊 Şu anda bilgi sistemim geliştiriliyor.",
+      },
+    ]);
     setInput("");
   };
 
@@ -22,8 +32,11 @@ const ChatBot = () => {
         <div className="w-80 h-96 bg-white rounded-2xl shadow-2xl border border-sky-200 flex flex-col overflow-hidden animate-fadeInUp">
           {/* Üst Bar */}
           <div className="bg-gradient-to-r from-sky-500 to-blue-600 text-white px-4 py-3 flex justify-between items-center">
-            <h3 className="font-semibold text-lg">Kuşadası Asistanı</h3>
-            <button onClick={() => setIsOpen(false)} className="hover:scale-110 transition-transform">
+            <h3 className="font-semibold text-lg">Tripora Asistanı</h3>
+            <button
+              onClick={() => setIsOpen(false)}
+              className="hover:scale-110 transition-transform"
+            >
               <X size={22} />
             </button>
           </div>
