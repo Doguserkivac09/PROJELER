@@ -4,7 +4,7 @@ import React from "react";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import { LanguageProvider } from "./contexts/LanguageContext";
 import Navbar from "./components/Navbar";
-
+import SearchResults from "./pages/SearchResults";
 // Sayfa Bileşenleri
 import HomePage from "./pages/HomePage";
 import RestaurantsPage from "./pages/RestaurantsPage";
@@ -25,7 +25,7 @@ const App = () => {
         <main className="flex-grow">
           <Routes>
             <Route path="/" element={<HomePage />} />
-
+            <Route path="/search" element={<SearchResults />} />
             {/* Kategori Sayfaları */}
             <Route path="/restaurants" element={<RestaurantsPage />} />
             <Route path="/places" element={<PlacesPage />} />

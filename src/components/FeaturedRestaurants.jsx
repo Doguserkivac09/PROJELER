@@ -6,7 +6,7 @@ import { Utensils } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const FeaturedRestaurants = () => {
-  const { translate } = useLanguage();
+  const { translate, lang } = useLanguage();
   const { data: restaurantList, loading, error } = useFetchListings("restaurants");
 
   if (loading)
@@ -20,7 +20,7 @@ const FeaturedRestaurants = () => {
   if (featuredRestaurants.length === 0) return null;
 
   return (
-    <section className="py-20 bg-white">
+    <section className="py-20 bg-gradient-to-r from-white via-sky-50 to-blue-50">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-500 flex items-center justify-center mb-4">
@@ -32,7 +32,7 @@ const FeaturedRestaurants = () => {
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-sky-500 to-blue-600 mx-auto mt-4 rounded-full"></div>
         </header>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {featuredRestaurants.map((restaurant, index) => (
             <ListingCard key={restaurant.id || index} item={restaurant} smallMode={false} />
           ))}

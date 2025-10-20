@@ -6,7 +6,7 @@ import { ShoppingBag } from "lucide-react";
 import { Link } from "react-router-dom";
 
 const FeaturedShopping = () => {
-  const { translate } = useLanguage();
+  const { translate, lang } = useLanguage();
   const { data: shoppingList, loading, error } = useFetchListings("shopping");
 
   if (loading)
@@ -18,7 +18,7 @@ const FeaturedShopping = () => {
   if (featuredShopping.length === 0) return null;
 
   return (
-    <section className="py-20 bg-sky-50/70 border-t border-b border-sky-100/80">
+    <section className="py-20 bg-gradient-to-r from-sky-50/70 via-white to-blue-50 border-t border-b border-sky-100/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-sky-600 to-blue-500 flex items-center justify-center mb-4">
@@ -30,7 +30,7 @@ const FeaturedShopping = () => {
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-sky-500 to-blue-600 mx-auto mt-4 rounded-full"></div>
         </header>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {featuredShopping.map((item, index) => (
             <ListingCard key={item.id || index} item={item} smallMode={false} />
           ))}

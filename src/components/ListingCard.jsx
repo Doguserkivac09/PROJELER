@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { MapPin, Star, Phone, Globe, Tag, HeartPulse } from "lucide-react";
 import { useLanguage } from "../contexts/LanguageContext";
 
+// Premium Tripora card: daha büyük görsel, gradient badge, eksik görselde özel placeholder, canlı animasyonlar
 const handleActionClick = (e, type, value) => {
   e.stopPropagation();
   e.preventDefault();
@@ -35,6 +36,9 @@ const ListingCard = ({ item, smallMode = false }) => {
   const address = item.address || translate("noAddress") || "Adres Bilgisi Yok";
   const contact = item.contact;
   const website = item.website;
+
+  // Görsel ve placeholder
+  const imageUrl = item.imageUrl || "https://placehold.co/600x400/ccc/fff?text=Resim+Yok";
   const cardClasses = smallMode
     ? "bg-white rounded-2xl shadow-xl hover:shadow-2xl transition duration-300 transform hover:scale-[1.02] overflow-hidden border border-gray-100 flex flex-col h-full"
     : "bg-white rounded-3xl shadow-2xl hover:shadow-3xl transition duration-500 transform hover:scale-[1.01] overflow-hidden border-2 border-transparent hover:border-cyan-400";
@@ -49,27 +53,29 @@ const ListingCard = ({ item, smallMode = false }) => {
   return (
     <Link to={listingLink} className="block h-full group" aria-label={name}>
       <div className={`${cardClasses} h-full`}>
+        {/* Görsel alan: büyük, canlı ve gradientli */}
         <div className={`relative ${smallMode ? "h-40" : "h-56"} w-full bg-gray-200 overflow-hidden`}>
           <img
-            src={item.imageUrl || "https://placehold.co/600x400/ccc/fff?text=Resim+Yok"}
+            src={imageUrl}
             alt={name}
             className="w-full h-full object-cover transition duration-500 group-hover:scale-105"
             loading="lazy"
           />
           {item.premium && (
             <div className="absolute top-3 right-3 flex items-center gap-1 bg-gradient-to-r from-teal-400 to-cyan-500 text-white text-[11px] font-bold px-3 py-1 rounded-full shadow-lg border border-white/30 overflow-hidden group transform rotate-3 hover:rotate-0 transition-transform duration-300">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/50 to-transparent opacity-0 group-hover:opacity-100 translate-x-[-100%] group-hover:translate-x-[100%] transition-all duration-700 ease-out"></div>
               <Star className="w-3.5 h-3.5 text-yellow-200 fill-yellow-200 drop-shadow-sm z-10" />
               <span className="tracking-wider z-10 drop-shadow">
                 {translate("card.featured") || "ÖNE ÇIKAN"}
               </span>
             </div>
           )}
+          {/* Puan badge */}
           <div className="absolute bottom-0 left-0 bg-amber-400/95 text-gray-900 text-sm font-bold px-3 py-1 rounded-tr-xl flex items-center shadow-xl">
             <Star className="w-4 h-4 mr-1 fill-current text-yellow-800" />
             {item.rating ? item.rating.toFixed(1) : "N/A"}
           </div>
         </div>
+        {/* Bilgi alanı */}
         <div className={`p-5 flex flex-col ${smallMode ? "flex-grow" : ""}`}>
           <div className="flex justify-between items-start mb-2">
             <h3 className={`font-bold text-blue-950 leading-snug ${smallMode ? "text-lg" : "text-xl"}`}>{name}</h3>

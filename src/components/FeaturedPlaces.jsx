@@ -3,9 +3,10 @@ import useFetchListings from "../hooks/useFetchListings";
 import ListingCard from "./ListingCard";
 import { useLanguage } from "../contexts/LanguageContext";
 import { Compass } from "lucide-react";
+import { Link } from "react-router-dom";
 
 const FeaturedPlaces = () => {
-  const { translate } = useLanguage();
+  const { translate, lang } = useLanguage();
   const { data: placesList, loading, error } = useFetchListings("places");
 
   if (loading)
@@ -17,7 +18,7 @@ const FeaturedPlaces = () => {
   if (featuredPlaces.length === 0) return null;
 
   return (
-    <section className="py-16 bg-blue-50/70 border-t border-b border-blue-100/80">
+    <section className="py-16 bg-gradient-to-r from-blue-50/60 via-white to-cyan-50 border-t border-b border-blue-100/80">
       <div className="container mx-auto px-4 sm:px-6 lg:px-8">
         <header className="text-center mb-12">
           <h2 className="text-3xl sm:text-4xl font-extrabold text-blue-900 flex items-center justify-center mb-4">
@@ -29,19 +30,19 @@ const FeaturedPlaces = () => {
           </p>
           <div className="w-24 h-1 bg-gradient-to-r from-cyan-400 to-teal-500 mx-auto mt-4 rounded-full"></div>
         </header>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
           {featuredPlaces.map((place, index) => (
             <ListingCard key={place.id || index} item={place} smallMode={false} />
           ))}
         </div>
         <div className="text-center mt-12">
-          <a
-            href="/places"
+          <Link
+            to="/places"
             className="inline-flex items-center text-lg font-semibold py-3 px-8 rounded-full transition-all duration-300 transform hover:scale-105
               bg-gradient-to-r from-cyan-600 to-teal-700 text-white shadow-lg shadow-cyan-300/50 hover:shadow-cyan-400/70"
           >
             {translate("home.allPlacesButton") || "Tüm Gezilecek Yerler"}
-          </a>
+          </Link>
         </div>
       </div>
     </section>
