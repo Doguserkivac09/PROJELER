@@ -4,6 +4,7 @@ import { collection, getDocs } from "firebase/firestore";
 
 // Slug oluşturma fonksiyonu (Türkçe karakterleri temizler ve küçük harf yapar)
 const slugify = (text) => {
+  if (!text) return "";
   return text
     .toString()
     .toLowerCase()
@@ -19,46 +20,63 @@ const slugify = (text) => {
     .replace(/ç/g, "c");
 };
 
+/**
+ * useFetchListings(category?)
+ * - Eğer category parametresi verilmişse yalnızca o kategori döner.
+ * - Eğer category undefined/null boş ise tüm listingler döner.
+ */
 const useFetchListings = (category) => {
   const [data, setData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
   useEffect(() => {
+    let mounted = true;
+
     const fetchData = async () => {
       setLoading(true);
       try {
-        // DÜZELTME: Her zaman listings ana koleksiyonundan çek!
+        // Her zaman listings ana koleksiyonundan çek
         const querySnapshot = await getDocs(collection(db, "listings"));
         const listData = querySnapshot.docs
           .map((doc) => {
-            const itemData = doc.data();
-            // Sadece ilgili kategoriyi seç!
-            if (itemData.category === category) {
-              let nameTr = typeof itemData.name === "object"
-                ? itemData.name.tr || Object.values(itemData.name)[0]
-                : itemData.name;
-              return {
-                ...itemData,
-                id: doc.id,
-                slug: itemData.slug || slugify(nameTr)
-              };
+            const itemData = doc.data() || {};
+            // nameTr çıkarımı (object veya string)
+            let nameTr = typeof itemData.name === "object"
+              ? itemData.name.tr || Object.values(itemData.name)[0]
+              : itemData.name;
+            const normalized = {
+              ...itemData,
+              id: doc.id,
+              slug: itemData.slug || slugify(nameTr),
+            };
+            // Eğer category parametresi verilmişse filtrele, verilmemişse hepsini döndür
+            if (category) {
+              return itemData.category === category ? normalized : null;
             }
-            return null;
+            return normalized;
           })
           .filter((item) => item); // null'ları çıkar
-        console.log(`Firebase'den gelen veri (${category}):`, listData);
+
+        if (!mounted) return;
+        console.log(`Firebase'den gelen veri (${category ?? "all"}):`, listData);
         setData(listData);
         setError(null);
       } catch (err) {
         console.error("Firebase veri çekme hatası:", err);
+        if (!mounted) return;
         setError("Veriler yüklenirken bir sorun oluştu.");
       } finally {
+        if (!mounted) return;
         setLoading(false);
       }
     };
 
     fetchData();
+
+    return () => {
+      mounted = false;
+    };
   }, [category]);
 
   return { data, loading, error };
